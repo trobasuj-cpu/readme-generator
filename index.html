@@ -74,6 +74,21 @@ header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;just
 .badge-item{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border);padding:6px 10px;border-radius:8px;font-size:12px}
 .badge-item .remove{cursor:pointer;color:var(--text3);font-size:16px;line-height:1}
 .badge-item .remove:hover{color:#ef4444}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:all .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-content{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;width:90%;max-width:400px;transform:translateY(20px);transition:all .2s;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.modal-overlay.open .modal-content{transform:translateY(0)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-size:18px;font-weight:700}
+.modal-close{background:none;border:none;color:var(--text2);font-size:24px;cursor:pointer;line-height:1}
+.modal-close:hover{color:#fff}
+.donate-btn{display:block;width:100%;padding:12px;text-align:center;background:#0070ba;color:#fff;text-decoration:none;border-radius:10px;font-weight:600;margin-bottom:16px;transition:opacity .2s}
+.donate-btn:hover{opacity:.9}
+.crypto-box{background:var(--bg);border:1px solid var(--border);padding:12px;border-radius:10px;text-align:center}
+.crypto-title{font-size:12px;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.crypto-addr{font-family:'JetBrains Mono',monospace;font-size:12px;color:#fff;word-break:break-all;margin-bottom:10px;background:var(--bg3);padding:8px;border-radius:6px}
+.copy-crypto-btn{background:var(--accent);color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;font-weight:600;transition:all .2s}
+.copy-crypto-btn:hover{opacity:.9}
 @media(max-width:768px){.main{flex-direction:column}.panel{width:100%;height:50%}}
 </style>
 </head>
@@ -81,7 +96,7 @@ header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;just
 <header>
 <div class="logo"><div class="logo-icon">📄</div>README Generator</div>
 <div class="header-actions">
-<a href="https://beatsprom.gumroad.com/" target="_blank" class="btn btn-ghost" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); text-decoration: none;" onmouseover="this.style.borderColor='#f59e0b'" onmouseout="this.style.borderColor='rgba(245, 158, 11, 0.3)'">☕ Donate</a>
+<button class="btn btn-ghost" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.3);" onmouseover="this.style.borderColor='#f59e0b'" onmouseout="this.style.borderColor='rgba(245, 158, 11, 0.3)'" onclick="openDonateModal()">☕ Donate</button>
 <button class="btn btn-ghost" onclick="downloadMD()">⬇ Download .md</button>
 <button class="btn btn-primary" onclick="copyMD()">📋 Copy Markdown</button>
 </div>
@@ -101,6 +116,20 @@ header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;just
 </div>
 </div>
 <div class="toast" id="toast">✓ Copied to clipboard!</div>
+<div class="modal-overlay" id="donateModal" onclick="closeDonateModal(event)">
+<div class="modal-content" onclick="event.stopPropagation()">
+<div class="modal-header">
+<div class="modal-title">Support the Project ☕</div>
+<button class="modal-close" onclick="closeDonateModal(event)">&times;</button>
+</div>
+<a href="https://paypal.me/beatsprom" target="_blank" class="donate-btn">Donate via PayPal</a>
+<div class="crypto-box">
+<div class="crypto-title">USDT (TRC20)</div>
+<div class="crypto-addr" id="cryptoAddr">TM2AmDvJYReVCNTR32MJeKTog6uPy1PXQT</div>
+<button class="copy-crypto-btn" onclick="copyCrypto()">Copy Address</button>
+</div>
+</div>
+</div>
 <script>
 const S=[
 {id:'title',icon:'📌',name:'Project Title',on:true,fields:[
@@ -334,6 +363,17 @@ const a=document.createElement('a');
 a.href=URL.createObjectURL(blob);
 a.download='README.md';
 a.click();
+}
+
+function openDonateModal(){document.getElementById('donateModal').classList.add('open');}
+function closeDonateModal(e){if(e)e.preventDefault();document.getElementById('donateModal').classList.remove('open');}
+function copyCrypto(){
+navigator.clipboard.writeText('TM2AmDvJYReVCNTR32MJeKTog6uPy1PXQT').then(()=>{
+const t=document.getElementById('toast');
+t.textContent='Address copied!';
+t.classList.add('show');
+setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.textContent='✓ Copied to clipboard!',300);},2000);
+});
 }
 
 buildEditor();
