@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>README Generator — Create Stunning GitHub READMEs</title>
+<meta name="description" content="Free online README.md generator for GitHub. Build professional project documentation in minutes with live preview.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+:root{--bg:#0b0d14;--bg2:#12141f;--bg3:#1a1d2e;--border:#262a3d;--accent:#8b5cf6;--accent-g:rgba(139,92,246,.15);--green:#10b981;--text:#e2e8f0;--text2:#94a3b8;--text3:#475569;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;background:var(--bg2)}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.logo-icon{background:linear-gradient(135deg,var(--accent),#ec4899);width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.header-actions{display:flex;gap:10px}
+.btn{padding:10px 20px;border-radius:10px;border:none;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#7c3aed);color:#fff;box-shadow:0 4px 15px rgba(139,92,246,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(139,92,246,.4)}
+.btn-ghost{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent)}
+.main{display:flex;flex:1;overflow:hidden}
+.panel{width:50%;overflow-y:auto;padding:24px}
+.panel::-webkit-scrollbar{width:6px}
+.panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.editor{border-right:1px solid var(--border);background:var(--bg)}
+.preview-panel{background:var(--bg2)}
+.panel-title{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.panel-title::before{content:'';width:3px;height:16px;background:var(--accent);border-radius:2px}
+.section-toggle{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);margin-bottom:8px;cursor:pointer;transition:all .2s;user-select:none}
+.section-toggle:hover{border-color:var(--accent)}
+.section-toggle.active{border-color:var(--accent);background:var(--accent-g)}
+.section-toggle .icon{font-size:18px;width:32px;text-align:center}
+.section-toggle .name{font-weight:600;font-size:14px;flex:1}
+.toggle-switch{width:40px;height:22px;background:var(--bg3);border-radius:11px;position:relative;transition:all .2s;flex-shrink:0}
+.toggle-switch::after{content:'';width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:all .2s}
+.section-toggle.active .toggle-switch{background:var(--accent)}
+.section-toggle.active .toggle-switch::after{left:20px}
+.section-fields{padding:16px;background:var(--bg2);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);margin-top:-9px;margin-bottom:8px;display:none}
+.section-fields.open{display:block}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:8px;font-size:14px;font-family:inherit;transition:border-color .2s;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{min-height:80px;resize:vertical;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.5}
+.field-row{display:flex;gap:10px}
+.field-row .field{flex:1}
+.add-btn{background:none;border:1px dashed var(--border);color:var(--text2);padding:8px;border-radius:8px;width:100%;cursor:pointer;font-size:13px;transition:all .2s;font-family:inherit}
+.add-btn:hover{border-color:var(--accent);color:var(--accent)}
+.md-preview{font-family:'Inter',sans-serif;line-height:1.8;color:var(--text)}
+.md-preview h1{font-size:32px;font-weight:800;margin:0 0 8px;padding-bottom:12px;border-bottom:2px solid var(--border)}
+.md-preview h2{font-size:22px;font-weight:700;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.md-preview h3{font-size:18px;font-weight:600;margin:24px 0 8px}
+.md-preview p{margin:8px 0;color:var(--text2)}
+.md-preview a{color:var(--accent);text-decoration:none}
+.md-preview code{font-family:'JetBrains Mono',monospace;background:var(--bg);padding:2px 6px;border-radius:4px;font-size:13px;color:#e879f9}
+.md-preview pre{background:var(--bg)!important;border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;margin:12px 0}
+.md-preview pre code{background:none;padding:0;font-size:13px;color:#c9d1d9}
+.md-preview ul,.md-preview ol{padding-left:24px;margin:8px 0}
+.md-preview li{margin:4px 0;color:var(--text2)}
+.md-preview img{max-width:100%;border-radius:8px;margin:4px 2px}
+.md-preview blockquote{border-left:3px solid var(--accent);padding:8px 16px;margin:12px 0;background:var(--accent-g);border-radius:0 8px 8px 0}
+.md-preview table{width:100%;border-collapse:collapse;margin:12px 0}
+.md-preview th,.md-preview td{padding:8px 12px;border:1px solid var(--border);text-align:left;font-size:14px}
+.md-preview th{background:var(--bg3);font-weight:600}
+.raw-md{display:none;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-all;color:#c9d1d9}
+.preview-tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--bg3);border-radius:10px;padding:4px}
+.preview-tab{flex:1;padding:8px;text-align:center;font-size:13px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .2s;color:var(--text2);border:none;background:none;font-family:inherit}
+.preview-tab.active{background:var(--accent);color:#fff}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green);color:#fff;padding:14px 28px;border-radius:10px;font-weight:600;font-size:14px;transition:transform .3s;z-index:999}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.badge-item{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--border);padding:6px 10px;border-radius:8px;font-size:12px}
+.badge-item .remove{cursor:pointer;color:var(--text3);font-size:16px;line-height:1}
+.badge-item .remove:hover{color:#ef4444}
+@media(max-width:768px){.main{flex-direction:column}.panel{width:100%;height:50%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><div class="logo-icon">📄</div>README Generator</div>
+<div class="header-actions">
+<button class="btn btn-ghost" onclick="downloadMD()">⬇ Download .md</button>
+<button class="btn btn-primary" onclick="copyMD()">📋 Copy Markdown</button>
+</div>
+</header>
+<div class="main">
+<div class="panel editor" id="editor">
+<div class="panel-title">Sections</div>
+<div id="sections"></div>
+</div>
+<div class="panel preview-panel">
+<div class="preview-tabs">
+<button class="preview-tab active" onclick="showTab('preview',this)">👁 Preview</button>
+<button class="preview-tab" onclick="showTab('raw',this)">📝 Raw Markdown</button>
+</div>
+<div class="md-preview" id="preview"></div>
+<pre class="raw-md" id="raw"></pre>
+</div>
+</div>
+<div class="toast" id="toast">✓ Copied to clipboard!</div>
+<script>
+const S=[
+{id:'title',icon:'📌',name:'Project Title',on:true,fields:[
+{k:'title',label:'Project Name',type:'input',ph:'My Awesome Project',val:'My Awesome Project'},
+{k:'subtitle',label:'Short Description',type:'input',ph:'A brief description of your project',val:'A brief description of what this project does and who it\'s for'}
+]},
+{id:'badges',icon:'🏷️',name:'Badges',on:true,fields:[
+{k:'badges',label:'Badge Style',type:'badges'}
+]},
+{id:'description',icon:'📝',name:'Description',on:true,fields:[
+{k:'desc',label:'Full Description',type:'textarea',ph:'Detailed description of your project...',val:'This project is a full-featured solution that helps developers streamline their workflow. Built with modern technologies and best practices in mind.'}
+]},
+{id:'features',icon:'✨',name:'Features',on:true,fields:[
+{k:'features',label:'Features (one per line)',type:'textarea',ph:'Feature 1\nFeature 2',val:'Light/dark mode toggle\nLive previews\nFullscreen mode\nCross platform'}
+]},
+{id:'tech',icon:'🛠️',name:'Tech Stack',on:false,fields:[
+{k:'techClient',label:'Client',type:'input',ph:'React, Redux, TailwindCSS',val:'React, Redux, TailwindCSS'},
+{k:'techServer',label:'Server',type:'input',ph:'Node, Express',val:'Node, Express'},
+{k:'techDb',label:'Database',type:'input',ph:'PostgreSQL, Redis',val:'PostgreSQL, Redis'}
+]},
+{id:'install',icon:'⚙️',name:'Installation',on:true,fields:[
+{k:'installSteps',label:'Install Commands (one per line)',type:'textarea',ph:'npm install my-project\ncd my-project',val:'git clone https://github.com/username/project.git\ncd project\nnpm install\nnpm run dev'}
+]},
+{id:'usage',icon:'🚀',name:'Usage / Examples',on:true,fields:[
+{k:'usageCode',label:'Code Example',type:'textarea',ph:'import Component from "my-project"',val:'import { myFunction } from \'my-project\'\n\nmyFunction(\'hello\')  // => \"Hello World!\"'}
+]},
+{id:'env',icon:'🔑',name:'Environment Variables',on:false,fields:[
+{k:'envVars',label:'Variables (NAME=value, one per line)',type:'textarea',ph:'API_KEY=your_api_key\nDB_HOST=localhost',val:'API_KEY=your_api_key_here\nDB_HOST=localhost\nPORT=3000'}
+]},
+{id:'api',icon:'📡',name:'API Reference',on:false,fields:[
+{k:'apiEndpoint',label:'Endpoint',type:'input',ph:'GET /api/items',val:'GET /api/items'},
+{k:'apiParam',label:'Parameter',type:'input',ph:'api_key (string, required)',val:'api_key (string, required) — Your API key'},
+{k:'apiDesc',label:'Description',type:'input',ph:'Fetch all items',val:'Fetches all items from the database'}
+]},
+{id:'contributing',icon:'🤝',name:'Contributing',on:true,fields:[
+{k:'contributing',label:'Contributing Guidelines',type:'textarea',ph:'Contributions are always welcome!',val:'Contributions are always welcome!\n\nFork the project, create your feature branch, commit changes, push, and open a pull request.'}
+]},
+{id:'license',icon:'📄',name:'License',on:true,fields:[
+{k:'license',label:'License Type',type:'select',opts:['MIT','Apache 2.0','GPL v3','BSD 3-Clause','ISC','Unlicense'],val:'MIT'}
+]},
+{id:'author',icon:'👤',name:'Author',on:true,fields:[
+{k:'authorName',label:'Name',type:'input',ph:'Your Name',val:'@username'},
+{k:'authorGithub',label:'GitHub URL',type:'input',ph:'https://github.com/username',val:'https://github.com/username'},
+{k:'authorTwitter',label:'Twitter (optional)',type:'input',ph:'https://twitter.com/username',val:''}
+]}
+];
+
+let badges=[
+{label:'MIT License',url:'https://img.shields.io/badge/License-MIT-green.svg'},
+{label:'Build Passing',url:'https://img.shields.io/badge/build-passing-brightgreen'}
+];
+
+function buildEditor(){
+const c=document.getElementById('sections');
+let h='';
+S.forEach((s,i)=>{
+const act=s.on?'active':'';
+h+=`<div class="section-toggle ${act}" data-i="${i}" onclick="toggleSection(this,${i})">
+<span class="icon">${s.icon}</span><span class="name">${s.name}</span><div class="toggle-switch"></div></div>`;
+h+=`<div class="section-fields ${s.on?'open':''}" id="fields-${i}">`;
+s.fields.forEach(f=>{
+if(f.type==='input'){
+h+=`<div class="field"><label>${f.label}</label><input value="${f.val||''}" placeholder="${f.ph||''}" oninput="updateVal(${i},'${f.k}',this.value)"></div>`;
+}else if(f.type==='textarea'){
+h+=`<div class="field"><label>${f.label}</label><textarea placeholder="${f.ph||''}" oninput="updateVal(${i},'${f.k}',this.value)">${f.val||''}</textarea></div>`;
+}else if(f.type==='select'){
+h+=`<div class="field"><label>${f.label}</label><select onchange="updateVal(${i},'${f.k}',this.value)">`;
+f.opts.forEach(o=>{h+=`<option ${o===f.val?'selected':''}>${o}</option>`;});
+h+=`</select></div>`;
+}else if(f.type==='badges'){
+h+=`<div class="field"><label>${f.label}</label><div class="badge-row" id="badge-row">`;
+badges.forEach((b,bi)=>{h+=`<div class="badge-item">${b.label}<span class="remove" onclick="removeBadge(${bi})">×</span></div>`;});
+h+=`</div><button class="add-btn" onclick="addBadge()">+ Add Badge</button></div>`;
+}
+});
+h+=`</div>`;
+});
+c.innerHTML=h;
+}
+
+function toggleSection(el,i){
+S[i].on=!S[i].on;
+el.classList.toggle('active');
+document.getElementById('fields-'+i).classList.toggle('open');
+render();
+}
+
+function updateVal(si,key,val){
+S[si].fields.find(f=>f.k===key).val=val;
+render();
+}
+
+function removeBadge(i){badges.splice(i,1);buildEditor();render();}
+
+function addBadge(){
+const label=prompt('Badge label:','Stars');
+if(!label)return;
+const style=prompt('Badge value:','1k+');
+if(!style)return;
+const color=prompt('Color:','blue');
+badges.push({label,url:`https://img.shields.io/badge/${encodeURIComponent(label)}-${encodeURIComponent(style)}-${color}`});
+buildEditor();render();
+}
+
+function getVal(sectionId,key){
+const sec=S.find(s=>s.id===sectionId);
+if(!sec||!sec.on)return null;
+const f=sec.fields.find(f=>f.k===key);
+return f?f.val:'';
+}
+
+function generateMD(){
+let md='';
+// Title
+if(S.find(s=>s.id==='title')?.on){
+md+=`# ${getVal('title','title')||'Project Title'}\n\n`;
+const sub=getVal('title','subtitle');
+if(sub)md+=`> ${sub}\n\n`;
+}
+// Badges
+if(S.find(s=>s.id==='badges')?.on && badges.length){
+badges.forEach(b=>{md+=`![${b.label}](${b.url}) `;});
+md+='\n\n';
+}
+// Description
+if(S.find(s=>s.id==='description')?.on){
+const d=getVal('description','desc');
+if(d){md+=`## 📝 Description\n\n${d}\n\n`;}
+}
+// Features
+if(S.find(s=>s.id==='features')?.on){
+const f=getVal('features','features');
+if(f){
+md+=`## ✨ Features\n\n`;
+f.split('\n').filter(l=>l.trim()).forEach(l=>{md+=`- ${l.trim()}\n`;});
+md+='\n';
+}
+}
+// Tech Stack
+if(S.find(s=>s.id==='tech')?.on){
+md+=`## 🛠️ Tech Stack\n\n`;
+const c=getVal('tech','techClient');
+const s=getVal('tech','techServer');
+const d=getVal('tech','techDb');
+if(c)md+=`**Client:** ${c}\n\n`;
+if(s)md+=`**Server:** ${s}\n\n`;
+if(d)md+=`**Database:** ${d}\n\n`;
+}
+// Installation
+if(S.find(s=>s.id==='install')?.on){
+const steps=getVal('install','installSteps');
+if(steps){
+md+=`## ⚙️ Installation\n\n\`\`\`bash\n${steps}\n\`\`\`\n\n`;
+}
+}
+// Usage
+if(S.find(s=>s.id==='usage')?.on){
+const u=getVal('usage','usageCode');
+if(u){
+md+=`## 🚀 Usage / Examples\n\n\`\`\`javascript\n${u}\n\`\`\`\n\n`;
+}
+}
+// Env vars
+if(S.find(s=>s.id==='env')?.on){
+const e=getVal('env','envVars');
+if(e){
+md+=`## 🔑 Environment Variables\n\nTo run this project, add the following environment variables to your \`.env\` file:\n\n`;
+e.split('\n').filter(l=>l.trim()).forEach(l=>{
+const parts=l.split('=');
+md+=`\`${parts[0]}\` — ${parts[1]||'...'}\n\n`;
+});
+}
+}
+// API
+if(S.find(s=>s.id==='api')?.on){
+md+=`## 📡 API Reference\n\n`;
+md+=`#### ${getVal('api','apiEndpoint')||'GET /api/items'}\n\n`;
+md+=`| Parameter | Type | Description |\n| :--- | :--- | :--- |\n`;
+const p=getVal('api','apiParam')||'';
+const parts=p.split('—');
+md+=`| \`${parts[0]?.trim()||'key'}\` | \`string\` | ${parts[1]?.trim()||'Required.'} |\n\n`;
+}
+// Contributing
+if(S.find(s=>s.id==='contributing')?.on){
+const c=getVal('contributing','contributing');
+if(c)md+=`## 🤝 Contributing\n\n${c}\n\n`;
+}
+// License
+if(S.find(s=>s.id==='license')?.on){
+const l=getVal('license','license');
+md+=`## 📄 License\n\n[${l}](https://choosealicense.com/licenses/${l.toLowerCase().replace(/\s+/g,'-')}/)\n\n`;
+}
+// Author
+if(S.find(s=>s.id==='author')?.on){
+md+=`## 👤 Author\n\n`;
+const n=getVal('author','authorName');
+const g=getVal('author','authorGithub');
+const t=getVal('author','authorTwitter');
+if(n)md+=`- **${n}**\n`;
+if(g)md+=`- GitHub: [${g}](${g})\n`;
+if(t)md+=`- Twitter: [${t}](${t})\n`;
+md+='\n';
+}
+return md;
+}
+
+function render(){
+const md=generateMD();
+document.getElementById('preview').innerHTML=marked.parse(md);
+document.getElementById('raw').textContent=md;
+}
+
+function showTab(tab,btn){
+document.querySelectorAll('.preview-tab').forEach(t=>t.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('preview').style.display=tab==='preview'?'block':'none';
+document.getElementById('raw').style.display=tab==='raw'?'block':'none';
+}
+
+function copyMD(){
+navigator.clipboard.writeText(generateMD()).then(()=>{
+const t=document.getElementById('toast');
+t.classList.add('show');
+setTimeout(()=>t.classList.remove('show'),2000);
+});
+}
+
+function downloadMD(){
+const blob=new Blob([generateMD()],{type:'text/markdown'});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='README.md';
+a.click();
+}
+
+buildEditor();
+render();
+</script>
+</body>
+</html>
